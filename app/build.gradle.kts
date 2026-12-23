@@ -22,5 +22,10 @@ android {
 }
 
 dependencies {
-    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation("androidx.appcompat:appcompat:1.4.1")
+    constraints {
+        implementation("org.jetbrains.kotlin:kotlin-stdlib:1.8.22") {
+            because("alinha versoes do kotlin stdlib")
+        }
+    }
 }
