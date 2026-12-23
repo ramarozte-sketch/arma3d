@@ -5,7 +5,7 @@
         android:label="ARMA 3D"
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
-        android:theme="@android:style/Theme.NoTitleBar.Fullscreen">
+        android:theme="@style/Theme.Arma3D">
         <activity
             android:name=".MainActivity"
             android:exported="true"
