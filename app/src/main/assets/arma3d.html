@@ -154,6 +154,7 @@ function iniciar(mapaIdx) {
 
 function criarObstaculos(tipo) {
   const rand = (a,b) => a + Math.random()*(b-a);
+  let luzesPredios = 0;
   for (let i = 0; i < 40; i++) {
     let x = rand(-MAPA_SIZE+5, MAPA_SIZE-5), z = rand(-MAPA_SIZE+5, MAPA_SIZE-5);
     if (Math.abs(x) < 6 && Math.abs(z) < 6) continue;
