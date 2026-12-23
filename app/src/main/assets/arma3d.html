@@ -413,6 +413,18 @@ function colide(pos) {
   return false;
 }
 
+function contornar(inimigo, dir, passo) {
+  const eixo = new THREE.Vector3(0, 1, 0), origem = inimigo.mesh.position;
+  if (colide(origem)) return origem.clone().addScaledVector(dir, passo);
+  inimigo.lado = inimigo.lado || (Math.random() < 0.5 ? 1 : -1);
+  for (let k = 0; k <= 5; k++) {
+    const p = origem.clone().addScaledVector(dir.clone().applyAxisAngle(eixo, k * Math.PI / 6 * inimigo.lado), passo);
+    if (!colide(p)) return p;
+  }
+  inimigo.lado = -inimigo.lado;
+  return origem.clone();
+}
+
 function animate() {
   if (document.getElementById('fim').style.display === 'flex') return;
   requestAnimationFrame(animate);
