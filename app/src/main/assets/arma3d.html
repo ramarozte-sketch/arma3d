@@ -260,7 +260,18 @@ function disparar() {
       dir.normalize();
     }
     const ray = new THREE.Raycaster(camera.getWorldPosition(new THREE.Vector3()), dir, 0, 200);
-    const hits = ray.intersectObjects(inimigos.map(i => i.mesh), true);
+    // Verificar colisão com obstaculos antes de verificar inimigos
+    let atingiuObstaculo = false;
+    for (const box of obstaculos) {
+      const intersects = ray.intersectBox(box, THREE.Raycaster.INTERSECTION.PRECISE);
+      if (intersects.length > 0 && intersects[0].distance < 200) {
+        atingiuObstaculo = true;
+        criarParticulas(intersects[0].point, 0x888888); // Particulas de impacto no obstaculo
+        break;
+      }
+    }
+    if (!atingiuObstaculo) {
+      const hits = ray.intersectObjects(inimigos.map(i => i.mesh), true);
     const fim = hits.length ? hits[0].point : camera.position.clone().add(dir.clone().multiplyScalar(100));
     const inicio = camera.position.clone().add(dir.clone().multiplyScalar(1)).add(new THREE.Vector3(0,-0.15,0));
     const tracer = new THREE.Line(
