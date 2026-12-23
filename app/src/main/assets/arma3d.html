@@ -452,7 +452,7 @@ function animate() {
     dir.normalize();
     
     // Calcular nova posicao antes de mover
-    const novaPosicao = inimigo.mesh.position.clone();
+    let novaPosicao = inimigo.mesh.position.clone();
     novaPosicao.add(dir.clone().multiplyScalar(inimigo.velocidade * dt));
     
     // Verificar se a nova posicao esta dentro de um obstaculo
