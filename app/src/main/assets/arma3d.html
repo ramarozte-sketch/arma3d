@@ -364,6 +364,11 @@ function matarInimigo(inimigo) {
   atualizarHUD();
 }
 
+function abastecerReserva() {
+  ARMAS.forEach((a, i) => { if (muniticao[i]) muniticao[i].reserva += a.reserva; });
+  atualizarHUD();
+}
+
 function criarParticulas(pos, cor) {
   for (let i = 0; i < 8; i++) {
     const p = new THREE.Mesh(new THREE.SphereGeometry(0.06), new THREE.MeshBasicMaterial({ color:cor }));
