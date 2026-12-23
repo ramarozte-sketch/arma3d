@@ -67,6 +67,15 @@
 <div class="tactil" id="btnFogo">FOGO</div>
 <div class="tactil" id="btnRecarregar">R</div>
 <div class="tactil" id="btnTrocar">1/2/3</div>
+<script>
+// Fallback: se THREE nao carregar (sem internet), mostra aviso
+window.addEventListener('load', function() {
+  if (typeof THREE === 'undefined') {
+    var a = document.getElementById('aviso');
+    if (a) { a.textContent = 'Sem ligacao a internet: o motor 3D nao carregou.'; a.style.display = 'block'; }
+  }
+});
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 let scene, camera, renderer, clock;
