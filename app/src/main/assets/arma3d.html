@@ -446,7 +446,56 @@ function animate() {
     dir.y = 0;
     const dist = dir.length();
     dir.normalize();
-    inimigo.mesh.position.add(dir.clone().multiplyScalar(inimigo.velocidade * dt));
+    
+    // Calcular nova posicao antes de mover
+    const novaPosicao = inimigo.mesh.position.clone();
+    novaPosicao.add(dir.clone().multiplyScalar(inimigo.velocidade * dt));
+    
+    // Verificar se a nova posicao esta dentro de um obstaculo
+    let colideComObstaculo = false;
+    for (const box of obstaculos) {
+      if (novaPosicao.x + 0.4 > box.min.x && novaPosicao.x - 0.4 < box.max.x &&
+          novaPosicao.z + 0.4 > box.min.z && novaPosicao.z - 0.4 < box.max.z &&
+          box.min.y < 2 && box.max.y > 0) {
+        colideComObstaculo = true;
+        break;
+      }
+    }
+    
+    // Se colidir, tentar contornar o obstaculo (mover ao lado)
+    if (colideComObstaculo) {
+      const angulo = Math.atan2(dir.z, dir.x);
+      const desvio = new THREE.Vector3(Math.cos(angulo + Math.PI/4), 0, Math.sin(angulo + Math.PI/4));
+      novaPosicao.add(desvio.clone().multiplyScalar(inimigo.velocidade * dt * 0.5));
+      
+      // Verificar novamente
+      let aindaColide = false;
+      for (const box of obstaculos) {
+        if (novaPosicao.x + 0.4 > box.min.x && novaPosicao.x - 0.4 < box.max.x &&
+            novaPosicao.z + 0.4 > box.min.z && novaPosicao.z - 0.4 < box.max.z &&
+            box.min.y < 2 && box.max.y > 0) {
+          aindaColide = true;
+          break;
+        }
+      }
+      if (aindaColide) {
+        // Tentar desviar na direcao oposta
+        const desvioOposto = new THREE.Vector3(Math.cos(angulo - Math.PI/4), 0, Math.sin(angulo - Math.PI/4));
+        novaPosicao.add(desvioOposto.clone().multiplyScalar(inimigo.velocidade * dt * 0.5));
+      }
+      
+      // Verificar por ultima vez
+      for (const box of obstaculos) {
+        if (novaPosicao.x + 0.4 > box.min.x && novaPosicao.x - 0.4 < box.max.x &&
+            novaPosicao.z + 0.4 > box.min.z && novaPosicao.z - 0.4 < box.max.z &&
+            box.min.y < 2 && box.max.y > 0) {
+          novaPosicao = inimigo.mesh.position.clone(); // Não mover se não conseguir desviar
+          break;
+        }
+      }
+    }
+    
+    inimigo.mesh.position.copy(novaPosicao);
     inimigo.mesh.lookAt(camera.position.x, inimigo.mesh.position.y, camera.position.z);
     inimigo.mesh.children[0].position.y = 1.1 + Math.abs(Math.sin(clock.getElapsedTime() * 8)) * 0.08;
     if (dist < 1.6) {
