@@ -359,7 +359,7 @@ function matarInimigo(inimigo) {
   criarParticulas(inimigo.mesh.position.clone().add(new THREE.Vector3(0,1.2,0)), 0xffaa00);
   if (inimigos.length === 0) {
     mostraAviso('Onda eliminada! Nova onda a chegar...');
-    setTimeout(() => { escondeAviso(); spawnOnda(); }, 2000);
+    setTimeout(() => { escondeAviso(); abastecerReserva(); spawnOnda(); }, 2000);
   }
   atualizarHUD();
 }
