@@ -183,9 +183,12 @@ function criarObstaculos(tipo) {
         janela.translateZ(Math.max(w,d)/2 + 0.05);
         scene.add(janela);
       }
-      const luz = new THREE.PointLight(0xffaa44, 0.5, 25);
-      luz.position.set(x, h*0.7, z);
-      scene.add(luz);
+      if (luzesPredios < 6) {
+        const luz = new THREE.PointLight(0xffaa44, 0.5, 25);
+        luz.position.set(x, h*0.7, z);
+        scene.add(luz);
+        luzesPredios++;
+      }
     } else {
       const h = rand(5, 10);
       mesh = new THREE.Group();
